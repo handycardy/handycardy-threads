@@ -1,1 +1,20 @@
-{"posts": []}
+{
+ "posts": [
+  {
+   "id": "UJI-H07-OK",
+   "kode": "H07-OK",
+   "waktu": "2099-01-01T12:00:00+07:00",
+   "teks": "Anak nangis di restoran, kasih HP. Ngamuk di mobil, kasih HP. Kadang kakek nenek yang menyodorkan duluan, biar cucunya cepat diam.\n\nNiatnya baik. Tapi kalau tiap kecewa langsung ditutup layar, kapan anak belajar menghadapi perasaannya?\n\nBukan berarti HP dilarang total. Coba sekali saja ganti dengan pelukan dan napas bareng.\n\nDi rumah Bunda, siapa yang paling cepat menyodorkan HP?",
+   "topik": "parenting",
+   "media": [
+    "media/UJI/H07-OK/slide-01.mp4",
+    "media/UJI/H07-OK/slide-02.mp4",
+    "media/UJI/H07-OK/slide-03.mp4",
+    "media/UJI/H07-OK/slide-04.mp4",
+    "media/UJI/H07-OK/slide-05.mp4",
+    "media/UJI/H07-OK/slide-06.mp4",
+    "media/UJI/H07-OK/slide-07.mp4"
+   ]
+  }
+ ]
+}

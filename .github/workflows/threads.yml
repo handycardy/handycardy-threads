@@ -1,0 +1,40 @@
+name: posting-threads
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+    inputs:
+      uji:
+        description: "Uji saja (buat container, tanpa publish)"
+        type: boolean
+        default: false
+      uji_id:
+        description: "ID posting yang diuji (kosong = pertama)"
+        required: false
+permissions:
+  contents: write
+concurrency:
+  group: posting-threads
+  cancel-in-progress: false
+jobs:
+  terbit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Posting yang jatuh tempo
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          UJI_ID: ${{ inputs.uji_id }}
+        run: python3 scripts/terbitkan.py ${{ inputs.uji && '--uji' || '' }}
+      - name: Simpan status
+        if: always()
+        run: |
+          git config user.name "handycardy-bot"
+          git config user.email "handycardy-bot@users.noreply.github.com"
+          git add status.json
+          if ! git diff --cached --quiet; then
+            git commit -m "status posting $(date -u +%FT%TZ)"
+            for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+          fi
